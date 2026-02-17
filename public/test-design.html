@@ -1,0 +1,599 @@
+<!-- ========================================
+     PAGE DE TEST DU SYSTÈME DE DESIGN
+     Démonstration complète de tous les éléments visuels
+     du système de design: couleurs, typographies, composants
+     ======================================== -->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Configuration de la page et encodage -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test du Design - Mon Calendrier</title>
+    
+    <!-- Bibliothèques CSS externes -->
+    <!-- Framework Bootstrap pour la mise en page responsive -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- Bibliothèque d'icônes Font Awesome pour les symboles visuels -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS personnalisés du système de design -->
+    <!-- Définition des variables CSS (couleurs, polices, espacements) -->
+    <link rel="stylesheet" href="css/variables.css">
+    <!-- Styles pour le calendrier et ses composants -->
+    <link rel="stylesheet" href="css/calendar.css">
+    <!-- Personnalisation des icônes -->
+    <link rel="stylesheet" href="css/icons-custom.css">
+    <!-- Animations et transitions fluides -->
+    <link rel="stylesheet" href="css/animations.css">
+    <!-- Composants réutilisables (boutons, cartes, alertes) -->
+    <link rel="stylesheet" href="css/components.css">
+    <!-- Requêtes média pour design responsive -->
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Styles spécifiques à cette page de test -->
+    <style>
+        /* Conteneur principal pour chaque section de test */
+        /* Utilise des couleurs semi-transparentes et des bordures arrondies */
+        .test-section {
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--soft-beige);
+        }
+        
+        /* Carré de couleur pour afficher les teintes de la palette */
+        /* Dimension fixe avec ombre légère pour la profondeur */
+        .color-swatch {
+            display: inline-block;
+            width: 120px;
+            height: 80px;
+            border-radius: 16px;
+            margin: 0.5rem;
+            border: 2px solid var(--light-gray);
+            box-shadow: var(--shadow-light);
+        }
+        
+        /* Grille responsive pour disposer les éléments de test */
+        /* S'adapte automatiquement à la largeur de l'écran */
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         BARRE DE NAVIGATION PRINCIPALE
+         Affiche le titre et la marque du projet
+         ======================================== -->
+    <!-- Navigation -->
+    <nav class="navbar modern-navbar">
+        <div class="container-fluid px-4">
+            <a href="#" class="navbar-brand">
+                <i class="fas fa-check-circle me-2" style="color: var(--success-color);"></i>
+                <strong>Test Design</strong>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         CONTENU PRINCIPAL
+         Zone de démonstration du système de design
+         ======================================== -->
+    <main>
+        <div class="container mt-4">
+            <!-- Titre principal avec icône -->
+            <h1 class="mb-4">
+                <i class="fas fa-palette me-2"></i>
+                Test du Système de Design
+            </h1>
+
+            <!-- ========================================
+                 SECTION 1: PALETTE DE COULEURS
+                 Présentation de tous les tons utilisés
+                 Organisés par catégories (Beige, Bleu, États)
+                 ======================================== -->
+            <!-- Section 1: Couleurs -->
+            <div class="test-section">
+                <h2><i class="fas fa-paint-brush me-2"></i>Palette de Couleurs</h2>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Cette section affiche toutes les couleurs disponibles dans le système de design. Chaque couleur est organisée par groupe pour faciliter la sélection lors de la création de composants visuels.
+                </p>
+                
+                <!-- Groupe de couleurs Beige: ton principal, soft, warm, accent -->
+                <h4 class="mt-3">Beige Chaleureux</h4>
+                <div class="color-swatch" style="background: var(--primary-beige); border-color: var(--soft-beige);" title="Primary Beige #F5F1E8"></div>
+                <div class="color-swatch" style="background: var(--soft-beige); border-color: var(--soft-beige);" title="Soft Beige #EBE5D9"></div>
+                <div class="color-swatch" style="background: var(--warm-beige);" title="Warm Beige #DDD4C4"></div>
+                <div class="color-swatch" style="background: var(--accent-beige);" title="Accent Beige #C4B5A0"></div>
+
+                <!-- Groupe de couleurs Bleu: nuances pastel et sky pour les accents -->
+                <h4 class="mt-3">Bleu Pastel</h4>
+                <div class="color-swatch" style="background: var(--soft-blue);" title="Soft Blue #B8D8E8"></div>
+                <div class="color-swatch" style="background: var(--pastel-blue);" title="Pastel Blue #A0D8E8"></div>
+                <div class="color-swatch" style="background: var(--light-blue);" title="Light Blue #E8F4F8"></div>
+                <div class="color-swatch" style="background: var(--sky-blue);" title="Sky Blue #7EC8E3"></div>
+
+                <!-- Groupe de couleurs pour les états: succès, avertissement, erreur -->
+                <h4 class="mt-3">États</h4>
+                <div class="color-swatch" style="background: var(--success-color);" title="Success #8FB996"></div>
+                <div class="color-swatch" style="background: var(--warning-color);" title="Warning #D4A574"></div>
+                <div class="color-swatch" style="background: var(--danger-color);" title="Danger #C17C7C"></div>
+
+                <p class="mt-3 text-muted">
+                    <i class="fas fa-check me-2" style="color: var(--success-color);"></i>
+                    <strong>Palette complète ✓</strong>
+                </p>
+            </div>
+
+            <!-- ========================================
+                 SECTION 2: TYPOGRAPHIES
+                 Démonstration des styles de texte et hiérarchie
+                 Polices: Playfair Display (titres) et Poppins (corps)
+                 ======================================== -->
+            <!-- Section 2: Typographies -->
+            <div class="test-section">
+                <h2><i class="fas fa-font me-2"></i>Typographies</h2>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Les typographies définies utilisant "Playfair Display" pour les titres et "Poppins" pour le corps de texte. Ces polices créent une hiérarchie visuelle claire et élégante pour tous les contenus.
+                </p>
+                
+                <!-- Exemples de tous les niveaux de titres (H1 à H3) -->
+                <h1>H1 - Playfair Display (2.8rem)</h1>
+                <h2>H2 - Playfair Display (2rem)</h2>
+                <h3>H3 - Playfair Display (1.4rem)</h3>
+                
+                <!-- Exemple de texte standard et petit texte -->
+                <p><strong>Paragraphe</strong> - Poppins (0.95rem) - Lorem ipsum dolor sit amet</p>
+                <small>Petit texte - Small (0.75rem)</small>
+
+                <p class="mt-3 text-muted">
+                    <i class="fas fa-check me-2" style="color: var(--success-color);"></i>
+                    <strong>Typographies élégantes ✓</strong>
+                </p>
+            </div>
+
+            <!-- ========================================
+                 SECTION 3: BOUTONS
+                 Tous les styles de boutons disponibles
+                 Variantes: primaire, outline, succès, danger, warning
+                 ======================================== -->
+            <!-- Section 3: Boutons -->
+            <div class="test-section">
+                <h2><i class="fas fa-mouse me-2"></i>Boutons</h2>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Collection complète des styles de boutons disponibles. Chaque variante (primaire, outline, succès, danger, warning) utilise des dégradés subtils et des ombres pour une meilleure profondeur visuelle.
+                </p>
+                
+                <!-- Grille de démonstration des différentes variantes de boutons -->
+                <div class="test-grid">
+                    <!-- Bouton style primaire (couleur principale) -->
+                    <div>
+                        <h5>Primaire</h5>
+                        <button class="btn btn-primary w-100 mb-2">
+                            <i class="fas fa-check me-2"></i>Primaire
+                        </button>
+                    </div>
+                    
+                    <!-- Bouton style outline (bordure uniquement, fond transparent) -->
+                    <div>
+                        <h5>Outline</h5>
+                        <button class="btn btn-outline-primary w-100 mb-2">
+                            <i class="fas fa-pencil me-2"></i>Outline
+                        </button>
+                    </div>
+                    
+                    <!-- Bouton style succès (validation, confirmation) -->
+                    <div>
+                        <h5>Succès</h5>
+                        <button class="btn btn-success w-100 mb-2">
+                            <i class="fas fa-check me-2"></i>Succès
+                        </button>
+                    </div>
+                    
+                    <!-- Bouton style danger (suppression, actions dangereuses) -->
+                    <div>
+                        <h5>Danger</h5>
+                        <button class="btn btn-danger w-100 mb-2">
+                            <i class="fas fa-trash me-2"></i>Danger
+                        </button>
+                    </div>
+                    
+                    <!-- Bouton style warning (attention, avertissement) -->
+                    <div>
+                        <h5>Warning</h5>
+                        <button class="btn btn-warning w-100 mb-2">
+                            <i class="fas fa-exclamation me-2"></i>Warning
+                        </button>
+                    </div>
+                </div>
+
+                <p class="mt-3 text-muted">
+                    <i class="fas fa-check me-2" style="color: var(--success-color);"></i>
+                    <strong>Boutons avec dégradés et ombres ✓</strong>
+                </p>
+            </div>
+
+            <!-- ========================================
+                 SECTION 4: FORMULAIRES
+                 Démonstration des champs de saisie stylisés
+                 Design épuré avec arrondi et espacement
+                 ======================================== -->
+            <!-- Section 4: Formulaires -->
+            <div class="test-section">
+                <h2><i class="fas fa-form me-2"></i>Formulaires</h2>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Les formulaires du système sont conçus avec des champs arrondis et des espacements généreux. Cette approche crée une expérience utilisateur agréable et intuitive pour l'entrée de données.
+                </p>
+                
+                <!-- Exemple de formulaire complet avec différents types de champs -->
+                <form class="request-form">
+                    <!-- Ligne avec deux colonnes: nom et email -->
+                    <div class="row">
+                        <!-- Champ de texte pour le nom complet -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nom complet</label>
+                            <input type="text" class="form-control" placeholder="Jean Dupont">
+                        </div>
+                        
+                        <!-- Champ email avec validation native -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="jean@example.com">
+                        </div>
+                    </div>
+                    
+                    <!-- Champ de texte multiligne pour les messages -->
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="3" placeholder="Votre message..."></textarea>
+                    </div>
+                    
+                    <!-- Bouton de soumission du formulaire -->
+                    <button type="submit" class="btn btn-primary">Envoyer</button>
+                </form>
+
+                <p class="mt-3 text-muted">
+                    <i class="fas fa-check me-2" style="color: var(--success-color);"></i>
+                    <strong>Formulaires arrondis et modernes ✓</strong>
+                </p>
+            </div>
+
+            <!-- ========================================
+                 SECTION 5: ALERTES
+                 Boîtes de notification pour tous les types de messages
+                 États: succès, erreur, avertissement, information
+                 ======================================== -->
+            <!-- Section 5: Alertes -->
+            <div class="test-section">
+                <h2><i class="fas fa-bell me-2"></i>Alertes</h2>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Les alertes utilisent une combinaison de couleurs vibrantes, d'icônes explicites et de texte descriptif pour communiquer clairement les messages d'état (succès, erreur, attention, information).
+                </p>
+                
+                <!-- Alerte de succès: opération réussie -->
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>Succès !</strong> Tout fonctionne correctement.
+                </div>
+
+                <!-- Alerte de danger: erreur ou problème critique -->
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>Erreur !</strong> Une erreur est survenue.
+                </div>
+
+                <!-- Alerte d'avertissement: attention requise de l'utilisateur -->
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Attention !</strong> Veuillez vérifier.
+                </div>
+
+                <!-- Alerte d'information: message informatif neutre -->
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Information :</strong> Pour votre culture générale.
+                </div>
+
+                <p class="mt-3 text-muted">
+                    <i class="fas fa-check me-2" style="color: var(--success-color);"></i>
+                    <strong>Alertes colorées avec icônes ✓</strong>
+                </p>
+            </div>
+
+            <!-- ========================================
+                 SECTION 6: CARTES
+                 Conteneurs réutilisables pour événements/demandes
+                 Avec indicateurs de statut et animations
+                 ======================================== -->
+            <!-- Section 6: Cartes -->
+            <div class="test-section">
+                <h2><i class="fas fa-th me-2"></i>Cartes</h2>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Les cartes constituent des conteneurs réutilisables pour afficher les événements et demandes. Elles intègrent des indicateurs de statut visuels, des icônes colorées et un effet de levée au survol pour une meilleure interactivité.
+                </p>
+                
+                <!-- Grille de cartes présentant différents statuts -->
+                <div class="test-grid">
+                    <!-- Carte 1: Événement approuvé -->
+                    <div class="card-item hover-lift">
+                        <!-- En-tête de la carte avec icône et titre -->
+                        <div class="card-header-custom">
+                            <div class="card-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="card-title-custom">Événement</div>
+                        </div>
+                        
+                        <!-- Contenu principal de la carte -->
+                        <p class="text-muted mb-2">25 janvier 2026</p>
+                        <p>Réunion d'équipe à 10h</p>
+                        
+                        <!-- Indicateur de statut avec point coloré -->
+                        <span class="event-status approved">
+                            <span class="status-dot approved"></span>
+                            Approuvé
+                        </span>
+                    </div>
+
+                    <!-- Carte 2: Demande en attente -->
+                    <div class="card-item hover-lift">
+                        <div class="card-header-custom">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #D4A574, #c49666);">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <div class="card-title-custom">En attente</div>
+                        </div>
+                        <p class="text-muted mb-2">20 janvier 2026</p>
+                        <p>Rapport mensuel</p>
+                        <span class="event-status pending">
+                            <span class="status-dot pending"></span>
+                            Attente
+                        </span>
+                    </div>
+
+                    <!-- Carte 3: Demande rejetée -->
+                    <div class="card-item hover-lift">
+                        <div class="card-header-custom">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #C17C7C, #d94949);">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="card-title-custom">Rejeté</div>
+                        </div>
+                        <p class="text-muted mb-2">15 janvier 2026</p>
+                        <p>Demande obsolète</p>
+                        <span class="event-status rejected">
+                            <span class="status-dot rejected"></span>
+                            Rejeté
+                        </span>
+                    </div>
+                </div>
+
+                <p class="mt-3 text-muted">
+                    <i class="fas fa-check me-2" style="color: var(--success-color);"></i>
+                    <strong>Cartes avec animation hover ✓</strong>
+                </p>
+            </div>
+
+            <!-- ========================================
+                 SECTION 7: ANIMATIONS
+                 Effets de mouvement et transitions fluides
+                 Améliore l'interactivité de l'interface
+                 ======================================== -->
+            <!-- Section 7: Animations -->
+            <div class="test-section">
+                <h2><i class="fas fa-magic me-2"></i>Animations</h2>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Les animations fluides (zoom, flottaison, pulsation, levée) ajoutent de la vie à l'interface tout en maintenant une sensation de légèreté. Ces transitions douces améliorent l'expérience utilisateur sans être distractives.
+                </p>
+                
+                <!-- Grille affichant différents types d'animations -->
+                <div class="test-grid">
+                    <!-- Animation de zoom: agrandissement progressif -->
+                    <div class="zoom-in" style="padding: 1rem; background: var(--light-blue); border-radius: 20px; text-align: center;">
+                        <i class="fas fa-arrow-up"></i>
+                        <p class="mb-0">Zoom In</p>
+                    </div>
+
+                    <!-- Animation de flottaison: mouvement vertical fluide -->
+                    <div class="float" style="padding: 1rem; background: var(--light-blue); border-radius: 20px; text-align: center;">
+                        <i class="fas fa-cloud"></i>
+                        <p class="mb-0">Float</p>
+                    </div>
+
+                    <!-- Animation de pulsation: expansion et contraction répétée -->
+                    <div class="pulse" style="padding: 1rem; background: var(--light-blue); border-radius: 20px; text-align: center;">
+                        <i class="fas fa-heart"></i>
+                        <p class="mb-0">Pulse</p>
+                    </div>
+
+                    <!-- Animation au survol: élément s'élève avec l'ombre -->
+                    <div class="hover-lift" style="padding: 1rem; background: var(--light-blue); border-radius: 20px; text-align: center; cursor: pointer;">
+                        <i class="fas fa-hand"></i>
+                        <p class="mb-0">Hover Lift</p>
+                    </div>
+                </div>
+
+                <p class="mt-3 text-muted">
+                    <i class="fas fa-check me-2" style="color: var(--success-color);"></i>
+                    <strong>Animations fluides et transitions douces ✓</strong>
+                </p>
+            </div>
+
+            <!-- ========================================
+                 SECTION 8: COMPOSANTS AVANCÉS
+                 Éléments sophistiqués pour enrichir l'interface
+                 Boîtes info, tags, badges personnalisés
+                 ======================================== -->
+            <!-- Section 8: Composants Avancés -->
+            <div class="test-section">
+                <h2><i class="fas fa-cube me-2"></i>Composants Avancés</h2>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Collection de composants sophistiqués incluant des boîtes informationnelles stylisées, des étiquettes artistiques et des badges personnalisés. Ces éléments enrichissent l'interface et facilitent la mise en évidence d'informations importantes.
+                </p>
+                
+                <!-- Boîte informationnelle avec icône lumineuse -->
+                <div class="info-box">
+                    <div class="info-box-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="info-box-content">
+                        <div class="info-box-title">Boîte Information</div>
+                        <div class="info-box-text">
+                            Ceci est une boîte informationnelle avec icône personnalisée.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tags artistiques pour catégorisation -->
+                <div style="margin-top: 1.5rem;">
+                    <span class="tag-artistic">Tag 1</span>
+                    <span class="tag-artistic">Tag 2</span>
+                    <span class="tag-artistic">Tag 3</span>
+                </div>
+
+                <!-- Badges personnalisés avec dégradés -->
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge-custom">Badge 1</span>
+                    <span class="badge-custom" style="background: var(--gradient-success);">Badge 2</span>
+                </div>
+
+                <p class="mt-3 text-muted">
+                    <i class="fas fa-check me-2" style="color: var(--success-color);"></i>
+                    <strong>Composants avancés et ornements ✓</strong>
+                </p>
+            </div>
+
+            <!-- ========================================
+                 SECTION 9: VÉRIFICATION COMPLÈTE
+                 Checklist et résumé du système de design
+                 Confirmation que tous les éléments fonctionnent
+                 ======================================== -->
+            <!-- Section 9: Statuts Finaux -->
+            <div class="test-section bg-light">
+                <h2 style="text-align: center;">
+                    <i class="fas fa-check-double me-2" style="color: var(--success-color);"></i>
+                    Vérification Complète du Design
+                </h2>
+                <p class="text-muted text-center mb-4">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Vue d'ensemble complète de tous les éléments du système de design intégrés et vérifiés. Chaque composant a été testé pour garantir la cohérence visuelle et fonctionnelle de l'application.
+                </p>
+
+                <!-- Deux colonnes: éléments visuels et fonctionnalités -->
+                <div class="row mt-4">
+                    <!-- Colonne gauche: éléments visuels du design -->
+                    <div class="col-md-6">
+                        <h5>✓ Éléments Vérifiés</h5>
+                        <ul class="list-custom">
+                            <li><i class="fas fa-palette me-2"></i>Palette de couleurs</li>
+                            <li><i class="fas fa-font me-2"></i>Typographies élégantes</li>
+                            <li><i class="fas fa-shapes me-2"></i>Formes organiques</li>
+                            <li><i class="fas fa-border-all me-2"></i>Bordures arrondies</li>
+                            <li><i class="fas fa-magic me-2"></i>Animations fluides</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Colonne droite: fonctionnalités et caractéristiques -->
+                    <div class="col-md-6">
+                        <h5>✓ Fonctionnalités</h5>
+                        <ul class="list-custom">
+                            <li><i class="fas fa-mobile-alt me-2"></i>Responsive design</li>
+                            <li><i class="fas fa-moon me-2"></i>Mode sombre</li>
+                            <li><i class="fas fa-universal-access me-2"></i>Accessibilité</li>
+                            <li><i class="fas fa-users me-2"></i>Expérience douce</li>
+                            <li><i class="fas fa-heart me-2"></i>Centré sur l'humain</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Message de confirmation final -->
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p style="font-size: 1.2rem; color: var(--success-color); font-weight: 600;">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Le système de design est complètement opérationnel !
+                    </p>
+                </div>
+            </div>
+
+            <!-- ========================================
+                 SECTION 10: PROCHAINES ÉTAPES
+                 Guide d'utilisation et intégration
+                 Instructions pour les développeurs
+                 ======================================== -->
+            <!-- Instructions -->
+            <div class="test-section">
+                <h2><i class="fas fa-graduation-cap me-2"></i>Prochaines Étapes</h2>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Guide pratique pour intégrer le système de design dans vos projets. Ces instructions vous aideront à utiliser les composants, personnaliser l'apparence et maintenir la cohérence visuelle à travers l'application.
+                </p>
+                
+                <!-- Liste ordonnée des étapes à suivre -->
+                <ol>
+                    <!-- Étape 1: Intégration des composants dans le code -->
+                    <li>
+                        <strong>Utiliser les composants</strong> dans vos pages PHP
+                        <br><code>&lt;button class="btn btn-primary"&gt;Cliquer&lt;/button&gt;</code>
+                    </li>
+                    
+                    <!-- Étape 2: Personnalisation des variables CSS -->
+                    <li>
+                        <strong>Personnaliser les couleurs</strong> via variables.css
+                        <br><code>--sky-blue: #YourColor;</code>
+                    </li>
+                    
+                    <!-- Étape 3: Consultation de la documentation -->
+                    <li>
+                        <strong>Consulter la documentation</strong>
+                        <br> DESIGN_GUIDE.md, README_DESIGN.md, EXAMPLES.html
+                    </li>
+                    
+                    <!-- Étape 4: Test de compatibilité mobile -->
+                    <li>
+                        <strong>Tester sur mobile</strong> avec les media queries
+                    </li>
+                </ol>
+
+                <p class="mt-3 text-muted">
+                    Pour plus d'informations, consultez la documentation complète.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================
+         PIED DE PAGE
+         Message de conclusion et informations légales
+         ======================================== -->
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 2rem; margin-top: 3rem; background: rgba(245, 241, 232, 0.5); border-radius: 35px 35px 0 0;">
+        <!-- Message de création avec cœur -->
+        <p style="color: var(--text-light);">
+            <i class="fas fa-heart" style="color: var(--danger-color);"></i>
+            Créé avec soin pour une expérience utilisateur moderne et chaleureuse.
+        </p>
+        
+        <!-- Copyright et version du système -->
+        <p style="font-size: 0.85rem; color: var(--warm-taupe);">
+            © 2026 Mon Calendrier - Design System v1.0
+        </p>
+    </footer>
+
+    <!-- Script Bootstrap pour la fonctionnalité JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

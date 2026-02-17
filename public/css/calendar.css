@@ -1,0 +1,1138 @@
+/* ========================================
+   FEUILLE DE STYLES PRINCIPALES - CALENDRIER
+   ======================================== */
+
+/* Import des polices Google (Poppins et Quicksand) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;600;700&display=swap');
+
+/* 
+   RESET ET STYLES GLOBAUX
+  */
+
+/* Reset des marges et paddings par défaut, utilisation de border-box */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configuration de la page: police, couleur, fond dégradé */
+body {
+    font-family: 'Poppins', 'Quicksand', sans-serif;
+    color: #2d3436;
+    background: linear-gradient(135deg, #fdf8f3 0%, #f5e6d3 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Contenu principal: hauteur min, padding, centrage */
+main {
+    min-height: calc(100vh - 200px);
+    padding: 2.5rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 
+   TYPOGRAPHIES (H1, H2, H3, P)
+   */
+
+/* Titre H1: grand, gras, avec couleur orange */
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 1.5rem 0;
+    color: #d4845c;
+    letter-spacing: -0.5px;
+}
+
+/* Titre H2: couleur légèrement plus foncée */
+h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #c97a55;
+    margin-bottom: 1rem;
+}
+
+/* Titre H3: petite taille pour sous-sections */
+h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #b86b49;
+}
+
+/* Paragraphes: couleur gris moyen */
+p {
+    color: #666;
+}
+
+/* BARRE DE NAVIGATION PRINCIPALE  */
+/* Design moderne avec fond dégradé, bordure et ombre */
+.modern-navbar {
+    background: linear-gradient(135deg, #fff5f0 0%, #fdeae1 100%) !important;
+    border-bottom: 3px solid #d4845c;
+    box-shadow: 0 4px 15px rgba(212, 132, 92, 0.15);
+    padding: 1.2rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo/marque de la navbar avec icône */
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #c97a55 !important;
+    transition: all 0.3s ease;
+}
+
+/* Agrandissement du logo au survol */
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+/* Style de l'icône dans la marque */
+.navbar-brand i {
+    color: #d4845c !important;
+    margin-right: 0.8rem;
+    font-size: 1.8rem;
+}
+
+/*  TABLEAU CALENDRIER  */
+/* Structure de base du calendrier avec espacement */
+.calendar__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0.8rem;
+    table-layout: fixed;
+    background: transparent;
+}
+
+/* En-têtes du calendrier (jours de la semaine) */
+.calendar__table th {
+    border: none;
+    padding: 1.2rem 0.8rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background: linear-gradient(135deg, #d4845c 0%, #c97a55 100%);
+    color: white;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(212, 132, 92, 0.2);
+}
+
+/* Style du jour de la semaine */
+.calendar__weekday {
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+}
+
+/* Cellules du calendrier (jours du mois) */
+.calendar__table td {
+    border: 2px solid #e8d5c4;
+    height: 130px;
+    vertical-align: top;
+    padding: 0.8rem;
+    background: linear-gradient(135deg, #fffaf7 0%, #fef5f0 100%);
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 8px rgba(212, 132, 92, 0.08);
+}
+
+/* Effet au survol des cellules du calendrier */
+.calendar__table td:hover {
+    border-color: #d4845c;
+    background: linear-gradient(135deg, #fff5f0 0%, #fdeae1 100%);
+    box-shadow: 0 8px 20px rgba(212, 132, 92, 0.2);
+    transform: translateY(-4px);
+}
+
+/* Numéro du jour en badge coloré */
+.calendar__day {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    background: linear-gradient(135deg, #d4845c 0%, #c97a55 100%);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(212, 132, 92, 0.3);
+}
+
+/* Jours du mois précédent/suivant (grisés) */
+.calendar__othermonth {
+    background: linear-gradient(135deg, #f5e6d3 0%, #ede0d0 100%);
+    opacity: 0.7;
+}
+
+/* Badge des jours du mois précédent/suivant */
+.calendar__othermonth .calendar__day {
+    background: linear-gradient(135deg, #c4b8b0 0%, #b8ada5 100%);
+}
+
+/*  STYLES DES BOUTONS */
+/* Style de base pour tous les boutons */
+.btn {
+    font-family: 'Poppins', 'Quicksand', sans-serif;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.7rem 1.4rem;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Bouton primaire: couleur principale orange/marron */
+.btn-primary {
+    background: linear-gradient(135deg, #d4845c 0%, #c97a55 100%);
+    color: white;
+}
+
+/* Effet au survol du bouton primaire */
+.btn-primary:hover {
+    background: linear-gradient(135deg, #c97a55 0%, #b86b49 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(212, 132, 92, 0.3);
+}
+
+/* Bouton avec bordure uniquement (fond blanc) */
+.btn-outline-primary {
+    border: 2px solid #d4845c;
+    color: #d4845c;
+    background: white;
+}
+
+/* Effet au survol du bouton outline */
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, #fff5f0 0%, #fdeae1 100%);
+    transform: translateY(-2px);
+}
+
+/* Bouton danger: couleur rouge pour les actions dangereuses */
+.btn-danger {
+    background: linear-gradient(135deg, #ff7675 0%, #ff6b6b 100%);
+    color: white;
+}
+
+/* Effet au survol du bouton danger */
+.btn-danger:hover {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+    transform: translateY(-3px);
+}
+
+/* Bouton succès: couleur verte pour les actions réussies */
+.btn-success {
+    background: linear-gradient(135deg, #55efc4 0%, #38ada9 100%);
+    color: white;
+}
+
+/* Effet au survol du bouton succès */
+.btn-success:hover {
+    background: linear-gradient(135deg, #38ada9 0%, #2d8984 100%);
+    transform: translateY(-3px);
+}
+
+/* Bouton avertissement: couleur jaune pour les alertes */
+.btn-warning {
+    background: linear-gradient(135deg, #fdcb6e 0%, #fab005 100%);
+    color: #2d3436;
+}
+
+/* Effet au survol du bouton avertissement */
+.btn-warning:hover {
+    background: linear-gradient(135deg, #fab005 0%, #f39c12 100%);
+    transform: translateY(-3px);
+}
+
+/*  STYLES DES FORMULAIRES */
+/* Style de base pour tous les champs de saisie */
+.form-control,
+.form-select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+textarea {
+    background: white;
+    border: 2px solid #e8d5c4;
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    font-family: 'Poppins', 'Quicksand', sans-serif;
+    color: #2d3436;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+/* Placeholder: texte gris clair */
+.form-control::placeholder,
+textarea::placeholder {
+    color: #b8a89e;
+}
+
+/* Effet au focus (clic) des champs */
+.form-control:focus,
+.form-select:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+textarea:focus {
+    background: #fffaf7;
+    border-color: #d4845c;
+    box-shadow: 0 0 0 4px rgba(212, 132, 92, 0.15);
+    outline: none;
+}
+
+/* Étiquettes des formulaires */
+.form-label {
+    font-weight: 600;
+    color: #c97a55;
+    margin-bottom: 0.6rem;
+    display: block;
+    font-size: 0.95rem;
+}
+
+/* Groupe de formulaire avec espacement */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+/*  BOÎTES D'ALERTE  */
+/* Style de base pour toutes les alertes */
+.alert {
+    border: none;
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin: 1.2rem 0;
+    font-weight: 500;
+    border-left: 5px solid;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Alerte succès: fond vert, texte vert */
+.alert-success {
+    background: linear-gradient(135deg, rgba(85, 239, 196, 0.15), rgba(56, 173, 169, 0.1));
+    color: #27ae60;
+    border-left-color: #55efc4;
+}
+
+/* Alerte erreur: fond rouge, texte rouge */
+.alert-danger {
+    background: linear-gradient(135deg, rgba(255, 118, 117, 0.15), rgba(255, 107, 107, 0.1));
+    color: #e74c3c;
+    border-left-color: #ff7675;
+}
+
+/* Alerte avertissement: fond jaune, texte orange */
+.alert-warning {
+    background: linear-gradient(135deg, rgba(253, 203, 110, 0.15), rgba(250, 176, 5, 0.1));
+    color: #d68910;
+    border-left-color: #fdcb6e;
+}
+
+/* Alerte information: fond marron, texte marron */
+.alert-info {
+    background: linear-gradient(135deg, rgba(212, 132, 92, 0.15), rgba(201, 122, 85, 0.1));
+    color: #b86b49;
+    border-left-color: #d4845c;
+}
+
+/*  CARTES & ÉVÉNEMENTS */
+/* Style de base pour les cartes, événements et demandes */
+.card, .event-item, .request-item {
+    background: linear-gradient(135deg, #fffaf7 0%, #fef5f0 100%);
+    border: 2px solid #e8d5c4;
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin: 0.8rem 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 12px rgba(212, 132, 92, 0.1);
+}
+
+/* Effet au survol des cartes */
+.card:hover, .event-item:hover, .request-item:hover {
+    border-color: #d4845c;
+    background: linear-gradient(135deg, #fff5f0 0%, #fdeae1 100%);
+    box-shadow: 0 8px 20px rgba(212, 132, 92, 0.2);
+    transform: translateY(-4px);
+}
+
+/* Badge d'état (pour les événements) */
+.event-status {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 0.6rem;
+}
+
+/* État en attente: couleur jaune */
+.event-status.pending {
+    background: linear-gradient(135deg, rgba(253, 203, 110, 0.3), rgba(250, 176, 5, 0.2));
+    color: #d68910;
+}
+
+/* État approuvé: couleur verte */
+.event-status.approved {
+    background: linear-gradient(135deg, rgba(85, 239, 196, 0.3), rgba(56, 173, 169, 0.2));
+    color: #27ae60;
+}
+
+/* État rejeté: couleur rouge */
+.event-status.rejected {
+    background: linear-gradient(135deg, rgba(255, 118, 117, 0.3), rgba(255, 107, 107, 0.2));
+    color: #e74c3c;
+}
+
+/*  CONTENEURS DE FORMULAIRES  */
+/* Style pour les conteneurs de formulaires de connexion, inscription, demandes */
+.form-container, .login-form, .request-form, .signup-form {
+    background: linear-gradient(135deg, #fffaf7 0%, #fef5f0 100%);
+    border: 2px solid #e8d5c4;
+    border-radius: 14px;
+    padding: 2rem;
+    margin: 1.5rem 0;
+    box-shadow: 0 8px 24px rgba(212, 132, 92, 0.12);
+    transition: all 0.3s ease;
+}
+
+/* Effet au survol des conteneurs de formulaires */
+.form-container:hover, .login-form:hover, .request-form:hover, .signup-form:hover {
+    border-color: #d4845c;
+    box-shadow: 0 12px 32px rgba(212, 132, 92, 0.18);
+}
+
+/* TABLEAUX HTML */
+/* Style de base du tableau */
+.table {
+    background: white;
+    border-collapse: collapse;
+}
+
+/* En-têtes du tableau avec gradient */
+.table th {
+    background: linear-gradient(135deg, #d4845c 0%, #c97a55 100%);
+    border-bottom: 3px solid #c97a55;
+    padding: 1rem 0.75rem;
+    font-weight: 700;
+    text-align: left;
+    color: white;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+/* Cellules du tableau */
+.table td {
+    border-bottom: 1px solid #e8d5c4;
+    padding: 0.85rem 0.75rem;
+    color: #2d3436;
+}
+
+/* Effet au survol des lignes du tableau */
+.table tr:hover {
+    background: linear-gradient(135deg, #fffaf7 0%, #fef5f0 100%);
+}
+
+/* ICÔNES  */
+/* Style de base pour toutes les icônes Font Awesome */
+i[class*="fas"],
+i[class*="far"],
+i[class*="fab"] {
+    transition: all 0.3s ease;
+    color: #d4845c;
+}
+
+/* Animation au survol des icônes dans les liens et boutons */
+a:hover i,
+button:hover i {
+    transform: scale(1.15) rotate(5deg);
+    color: #c97a55;
+}
+
+/*  RESPONSIVE DESIGN */
+/* Styles pour les petits écrans (téléphones) */
+@media (max-width: 576px) {
+    body {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    /* Réduction de l'espacement du calendrier */
+    .calendar__table {
+        border-spacing: 0.4rem;
+    }
+
+    .calendar__table td {
+        height: 110px;
+        padding: 0.5rem;
+    }
+
+    .calendar__table th {
+        padding: 0.9rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    /* Boutons plus petits */
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    /* Champs de formulaires plus petits */
+    .form-control {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.9rem;
+    }
+
+    /* Navbar compacte */
+    .modern-navbar {
+        padding: 0.8rem 1rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    /* Contenu principal avec moins de padding */
+    main {
+        padding: 1.5rem 0.8rem;
+    }
+}
+
+/* Styles pour les écrans moyens (tablettes) */
+@media (max-width: 992px) {
+    /* Cache le texte de la marque sur les petits écrans */
+    .navbar-brand span {
+        display: none;
+    }
+
+    main {
+        padding: 2rem 1rem;
+    }
+}
+
+/*  ANIMATIONS FLUIDES  */
+/* Animation de flottaison verticale */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Animation de pulsation lumineuse (ombre) */
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 4px 12px rgba(212, 132, 92, 0.1); }
+    50% { box-shadow: 0 4px 20px rgba(212, 132, 92, 0.25); }
+}
+
+/* Animation d'entrée glissante */
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Appliquer l'animation aux boutons */
+.btn {
+    animation: slide-in 0.4s ease-out;
+}
+
+/* Appliquer l'animation aux cartes et événements */
+.card, .event-item, .request-item {
+    animation: slide-in 0.5s ease-out;
+}
+
+/* Effet de clic: le bouton se rétrécit */
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* STYLES DES LIENS  */
+/* Style de base des liens */
+a {
+    color: #d4845c;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* Couleur au survol des liens */
+a:hover {
+    color: #c97a55;
+}
+
+/* Ligne de soulignement animée en bas des liens */
+a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #d4845c 0%, #c97a55 100%);
+    transition: width 0.3s ease;
+}
+
+/* La ligne de soulignement s'agrandit au survol */
+a:hover::after {
+    width: 100%;
+}
+
+/*  STYLE DU PIED DE PAGE  */
+/* Style du footer */
+footer {
+    background: linear-gradient(135deg, #fff5f0 0%, #fdeae1 100%);
+    border-top: 3px solid #d4845c;
+    padding: 2rem;
+    text-align: center;
+    color: #c97a55;
+    margin-top: 3rem;
+}
+
+/* Paragraphes du footer sans marge supplémentaire */
+footer p {
+    margin: 0;
+    font-weight: 500;
+}
+
+/*  SCROLLBAR PERSONNALISÉE  */
+/* Largeur et hauteur de la scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+/* Fond de la piste de scrollbar */
+::-webkit-scrollbar-track {
+    background: #f5e6d3;
+}
+
+/* Pouce (curseur) de la scrollbar avec gradient */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #d4845c 0%, #c97a55 100%);
+    border-radius: 5px;
+}
+
+/* Effet au survol du pouce de la scrollbar */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #c97a55 0%, #b86b49 100%);
+}
+
+/*  STYLES DE LA PAGE DE GESTION  */
+/* Conteneur principal avec centrage */
+.manage-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+}
+
+/* En-tête de la page de gestion */
+.manage-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: slide-in 0.6s ease;
+}
+
+/* Titre principal avec gradient de texte */
+.manage-header h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #d4845c 0%, #c97a55 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+/* Sous-titre avec couleur grise */
+.manage-subtitle {
+    font-size: 1.15rem;
+    color: #b8a89e;
+    font-weight: 500;
+}
+
+/* Section de gestion avec bordure et ombre */
+.manage-section {
+    background: linear-gradient(135deg, #fffaf7 0%, #fef5f0 100%);
+    border: 2px solid #e8d5c4;
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 8px 24px rgba(212, 132, 92, 0.12);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: slide-in 0.6s ease;
+}
+
+/* Effet au survol des sections */
+.manage-section:hover {
+    border-color: #d4845c;
+    box-shadow: 0 12px 32px rgba(212, 132, 92, 0.18);
+}
+
+/* En-tête de section avec flexbox */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px solid rgba(212, 132, 92, 0.2);
+}
+
+/* Titre de section */
+.section-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #c97a55;
+    margin: 0;
+}
+
+/* Badge moderne pour les statistiques */
+.badge-modern {
+    background: linear-gradient(135deg, #d4845c 0%, #c97a55 100%);
+    color: white;
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(212, 132, 92, 0.25);
+    letter-spacing: 0.5px;
+}
+
+/*  FORMULAIRES ADMIN  */
+/* Style de formulaire avec effet de verre givré */
+.admin-form {
+    background: linear-gradient(135deg, rgba(250, 251, 255, 0.6), rgba(255, 245, 240, 0.4));
+    backdrop-filter: blur(10px);
+    padding: 1.8rem;
+    border-radius: 14px;
+    border: 1px solid rgba(212, 132, 92, 0.1);
+}
+
+/* Grille responsive pour les lignes de formulaire */
+.form-row-modern {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+/* Groupe de formulaire moderne */
+.form-group-modern {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Étiquette du formulaire moderne */
+.form-group-modern label {
+    font-weight: 700;
+    color: #c97a55;
+    margin-bottom: 0.7rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+/* Styles des inputs, selects et textarea */
+.input-modern,
+.select-modern,
+.textarea-modern {
+    border: 2px solid #e8d5c4;
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: white;
+    font-family: 'Poppins', 'Quicksand', sans-serif;
+    color: #2d3436;
+}
+
+/* Placeholder text */
+.input-modern::placeholder,
+.textarea-modern::placeholder {
+    color: #c4b8b0;
+}
+
+/* Focus styles pour inputs */
+.input-modern:focus,
+.select-modern:focus,
+.textarea-modern:focus {
+    border-color: #d4845c;
+    box-shadow: 0 0 0 4px rgba(212, 132, 92, 0.15);
+    background: #fffaf7;
+    outline: none;
+}
+
+/* Textarea avec hauteur minimale */
+.textarea-modern {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* Groupe de boutons aligné à droite */
+.form-group-button {
+    justify-content: flex-end;
+}
+
+/* Bouton dans formulaire occupe toute la largeur */
+.form-group-button .btn-modern {
+    width: 100%;
+}
+
+/*  BOUTONS MODERNES  */
+/* Style de base pour tous les boutons modernes */
+.btn-modern {
+    padding: 0.8rem 1.6rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    font-family: 'Poppins', 'Quicksand', sans-serif;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Effet au survol des boutons modernes */
+.btn-modern:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Effet au clic des boutons modernes */
+.btn-modern:active {
+    transform: translateY(-1px);
+}
+
+/* Bouton primaire (couleur principale) */
+.btn-modern-primary {
+    background: linear-gradient(135deg, #d4845c 0%, #c97a55 100%);
+    color: white;
+}
+
+.btn-modern-primary:hover {
+    background: linear-gradient(135deg, #c97a55 0%, #b86b49 100%);
+}
+
+/* Bouton secondaire (couleur neutre) */
+.btn-modern-secondary {
+    background: linear-gradient(135deg, #fff5f0 0%, #fdeae1 100%);
+    color: #c97a55;
+    border: 2px solid #e8d5c4;
+}
+
+.btn-modern-secondary:hover {
+    background: linear-gradient(135deg, #fdeae1 0%, #fce5d9 100%);
+    border-color: #d4845c;
+}
+
+/* Bouton succès (couleur verte) */
+.btn-modern-success {
+    background: linear-gradient(135deg, #55efc4 0%, #38ada9 100%);
+    color: white;
+}
+
+.btn-modern-success:hover {
+    background: linear-gradient(135deg, #38ada9 0%, #2d8984 100%);
+}
+
+/* Bouton danger (couleur rouge) */
+.btn-modern-danger {
+    background: linear-gradient(135deg, #ff7675 0%, #ff6b6b 100%);
+    color: white;
+}
+
+.btn-modern-danger:hover {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+}
+
+/* Petite taille de bouton */
+.btn-small {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+}
+
+/*  NOTIFICATIONS MODERNES  */
+/* Style de base pour les notifications */
+.notification-modern {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.3rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.8rem;
+    animation: slide-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border-left: 5px solid;
+    font-weight: 500;
+}
+
+/* Icône de notification */
+.notification-modern i {
+    font-size: 1.4rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+/* Notification de succès */
+.notification-modern.success {
+    background: linear-gradient(135deg, rgba(85, 239, 196, 0.15), rgba(56, 173, 169, 0.1));
+    color: #27ae60;
+    border-left-color: #55efc4;
+}
+
+/* Notification d'erreur */
+.notification-modern.error {
+    background: linear-gradient(135deg, rgba(255, 118, 117, 0.15), rgba(255, 107, 107, 0.1));
+    color: #e74c3c;
+    border-left-color: #ff7675;
+}
+
+/* Liste d'erreurs dans les notifications */
+.error-list {
+    margin: 0.7rem 0 0 0;
+    padding-left: 1.5rem;
+    list-style: disc;
+}
+
+.error-list li {
+    margin-bottom: 0.4rem;
+}
+
+/*  GRILLE DE DEMANDES  */
+/* Grille responsive pour afficher les demandes */
+.requests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 1.8rem;
+    animation: slide-in 0.6s ease;
+}
+
+/* Cartes individuelles de demandes */
+.request-card {
+    background: linear-gradient(135deg, #fffaf7 0%, #fef5f0 100%);
+    border: 2px solid #e8d5c4;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 6px 20px rgba(212, 132, 92, 0.1);
+    animation: slide-in 0.5s ease;
+}
+
+/* Effet au survol des cartes de demandes */
+.request-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #d4845c;
+    box-shadow: 0 16px 40px rgba(212, 132, 92, 0.25);
+    background: linear-gradient(135deg, #fff5f0 0%, #fdeae1 100%);
+}
+
+/* En-tête de la carte de demande */
+.card-header {
+    background: linear-gradient(135deg, rgba(212, 132, 92, 0.08), rgba(201, 122, 85, 0.05));
+    padding: 1.5rem;
+    border-bottom: 2px solid #e8d5c4;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+/* Titre de la carte de demande */
+.card-title {
+    flex: 1;
+}
+
+.card-title h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #c97a55;
+    margin: 0 0 0.8rem 0;
+    word-break: break-word;
+}
+
+/* Badge utilisateur */
+.user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, #d4845c 0%, #c97a55 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(212, 132, 92, 0.2);
+}
+
+/* Badge ID de la demande */
+.card-id {
+    background: linear-gradient(135deg, rgba(212, 132, 92, 0.15), rgba(201, 122, 85, 0.1));
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #c97a55;
+    white-space: nowrap;
+}
+
+/* Contenu principal de la carte */
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Description du texte */
+.description {
+    color: #2d3436;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    font-size: 0.95rem;
+}
+
+/* Informations de date */
+.date-info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #b8a89e;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.date-info i {
+    color: #d4845c;
+    font-size: 1rem;
+}
+
+/* Formulaire dans la carte */
+.card-form {
+    padding: 1.5rem;
+    border-top: 2px solid #e8d5c4;
+    background: linear-gradient(135deg, rgba(255, 250, 247, 0.8), rgba(254, 245, 240, 0.6));
+}
+
+.card-form .form-group-modern {
+    margin-bottom: 1.2rem;
+}
+
+.card-form .form-group-modern:last-of-type {
+    margin-bottom: 1.4rem;
+}
+
+.card-form .form-group-modern label {
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+}
+
+/*  ÉTAT VIDE (Empty State)  */
+/* Affichage quand aucun contenu n'existe */
+.empty-state {
+    text-align: center;
+    padding: 3.5rem 1rem;
+    color: #b8a89e;
+}
+
+/* Icône de l'état vide */
+.empty-state i {
+    font-size: 3.5rem;
+    color: #e8d5c4;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0.7;
+}
+
+/* Texte de l'état vide */
+.empty-state p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/*  RESPONSIVE POUR LA PAGE DE GESTION  */
+/* Styles pour les écrans moyens et petits */
+@media (max-width: 768px) {
+    /* Titre réduit sur mobile */
+    .manage-header h1 {
+        font-size: 2rem;
+    }
+
+    /* Section compacte sur mobile */
+    .manage-section {
+        padding: 1.5rem;
+    }
+
+    /* En-tête de section empilé verticalement */
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    /* Formulaire sur une colonne */
+    .form-row-modern {
+        grid-template-columns: 1fr;
+    }
+
+    /* Grille de demandes sur une colonne */
+    .requests-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* En-tête de carte empilé */
+    .card-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /* Bouton aligné à gauche */
+    .form-group-button {
+        justify-content: flex-start;
+    }
+
+    .form-group-button .btn-modern {
+        width: 100%;
+    }
+
+    /* Boutons en pleine largeur */
+    .btn-modern {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Formulaire dans la carte compact */
+    .card-form {
+        padding: 1rem;
+    }
+
+    /* Conteneur avec moins de padding */
+    .manage-container {
+        padding: 1.5rem 0.8rem;
+    }
+}
